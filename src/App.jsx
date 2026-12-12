@@ -42,7 +42,10 @@ function App() {
 
   return (
     <>
-      <a className="skip-link" href="#main-content">
+      <a
+        className="fixed top-3 left-3 z-[100] -translate-y-[160%] bg-text px-4 py-3 text-charcoal focus:translate-y-0"
+        href="#main-content"
+      >
         Skip to content
       </a>
       <NavBar />

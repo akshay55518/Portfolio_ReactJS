@@ -1,7 +1,7 @@
 # Akshay E Portfolio
 
 A responsive, editorial-style developer portfolio built with React and Vite. The site uses local content and assets; it does not depend on a portfolio backend.
-Tailwind CSS utilities handle responsive navigation visibility; the existing stylesheet retains the portfolio's design-specific layouts and visual styling.
+Tailwind CSS v4 utilities provide the component layouts, responsive styling and interactions. `src/css/portfolio.css` keeps the global foundation and design effects that are better expressed with custom CSS, including keyframes, pseudo-elements and reduced-motion behavior.
 
 ## Run locally
 
@@ -22,4 +22,4 @@ npm run preview
 - Portfolio copy and project details: `src/data/portfolioData.js`
 - Profile image: `public/profile.jpg`
 - Resume download: `public/resume.pdf`
-- Contact links open the visitor's email app or dialer. The site does not submit or store contact data.
+- Contact email can be copied or opened in the visitor's email app; the phone link opens the dialer. There is no contact form or server submission.
