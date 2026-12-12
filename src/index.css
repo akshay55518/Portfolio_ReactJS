@@ -1,10 +1,2 @@
-body {
-    margin: 0;
-    overflow-x: hidden;
-    /* background-color: white; */
-}
-
-html {
-  scroll-behavior: smooth;
-  overflow-x: hidden;
-}
+@import "tailwindcss/utilities.css";
+@import "./css/portfolio.css";

@@ -1,45 +1,70 @@
-import React, { useState, useEffect } from "react";
-import "../css/NavBar.css";
+import { useEffect, useState } from "react";
+
+const links = [
+  { href: "#home", label: "Home" },
+  { href: "#about", label: "About" },
+  { href: "#expertise", label: "Expertise" },
+  { href: "#experience", label: "Experience" },
+  { href: "#work", label: "Work" },
+  { href: "#contact", label: "Contact" },
+];
 
 function NavBar() {
-  const [isScrolled, setIsScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 50) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
+    if (!menuOpen) return undefined;
+
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") setMenuOpen(false);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [menuOpen]);
 
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className={`header ${isScrolled ? "visible" : "hidden"}`}>
-      <div className="container">
+    <header className="site-header">
+      <div className="nav-shell">
+        <a className="brand" href="#home" onClick={closeMenu} aria-label="Akshay E, home">
+          <span className="brand-monogram" aria-hidden="true">AE</span>
+          <span className="brand-name">Akshay E<span className="brand-period">.</span></span>
+        </a>
 
-        {/* Logo */}
-        <div className="logo">
-          <img src="./icon.png" alt="Akshay's Logo" className="h1-logo" />
-        </div>
-
-        {/* Navigation Menu */}
-        <nav className="navbar">
-          <ul className="navbar-list">
-            <li><a href="#home" className="navbar-link">Home</a></li>
-            <li><a href="#about" className="navbar-link">About</a></li>
-            <li><a href="#skills" className="navbar-link">Skills</a></li>
-            <li><a href="#experience" className="navbar-link">Experience</a></li>
-            <li><a href="#education" className="navbar-link">Education</a></li>
-            <li><a href="#portfolio" className="navbar-link">Portfolio</a></li>
-            <li><a href="#projects" className="navbar-link">Projects</a></li>
-            <li><a href="#contact" className="navbar-link">Contact</a></li>
-          </ul>
+        <nav
+          className={`site-nav ${menuOpen ? "flex is-open" : "flex max-[760.01px]:hidden"}`}
+          id="primary-navigation"
+          aria-label="Main navigation"
+        >
+          {links.map((link, index) => (
+            <a
+              className="nav-link"
+              href={link.href}
+              key={link.href}
+              onClick={closeMenu}
+            >
+              <span className="nav-link-index">0{index + 1}</span>
+              {link.label}
+            </a>
+          ))}
         </nav>
+
+        <a className="nav-cta" href="#contact" onClick={closeMenu}>
+          Get in touch <span aria-hidden="true">↗</span>
+        </a>
+
+        <button
+          className="menu-toggle"
+          type="button"
+          aria-controls="primary-navigation"
+          aria-expanded={menuOpen}
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <span aria-hidden="true">{menuOpen ? "×" : "☰"}</span>
+        </button>
       </div>
     </header>
   );
